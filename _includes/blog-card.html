@@ -1,0 +1,32 @@
+{% comment %}
+  Post excerpt card for the refreshed blog index.
+  Tag colours come from each _blog_tags entry's `swatch` (see styles/_blog.scss).
+{% endcomment %}
+{% assign post = include.post %}
+<article class="blogCard">
+  <h2 class="home-h2 blogCard__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+  {% if post.tags %}
+  <ul class="blogCard__tags">
+    {% for post_tag in post.tags %}
+      {% assign post_tag_downcase = post_tag | downcase %}
+      {% for site_tag in site.blog_tags %}
+        {% assign site_tag_title = site_tag.title | downcase %}
+        {% if site_tag_title == post_tag_downcase %}
+        <li><a href="{{ site_tag.permalink }}" class="blogTag blogTag--{{ site_tag.swatch | default: 'outline' }}">{{ site_tag.title }}</a></li>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="blogCard__excerpt">
+    {% if post.vimeo %}
+    <iframe src="https://player.vimeo.com/video/{{ post.vimeo }}?title=0&byline=0&portrait=0" width="640" height="360" frameborder="0" allowfullscreen title="{{ post.title }}"></iframe>
+    {% elsif post.hero %}
+    <p><a href="{{ post.url }}"><img src="{{ post.hero }}" alt="{{ post.title }}" loading="lazy" /></a></p>
+    {% endif %}
+    {{ post.excerpt | markdownify }}
+  </div>
+  {% if post.excerpt != post.content %}
+  <a href="{{ post.url }}" class="blogCard__more">Read more<span class="home-srOnly">: {{ post.title }}</span></a>
+  {% endif %}
+</article>

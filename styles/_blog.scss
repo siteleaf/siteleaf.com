@@ -1,0 +1,201 @@
+// blog (2026 brand refresh)
+// --------------------------
+// Sizes come from the Figma "blog" frame (1440px wide); tokens live in _home.scss.
+
+// tag swatches: the brand palette plus two tints of it, each paired with the
+// text colour that keeps 13px labels at WCAG AA (4.5:1) or better.
+// Assigned per tag in _blog_tags/*.markdown (`swatch:`).
+$blog-swatches: (
+  // dark, cream text
+  rust:      ($home-color--rust,  $home-color--cream),
+  blue:      (#335486,            $home-color--cream),
+  olive:     (#6F5C18,            $home-color--cream),
+  ink:       ($home-color--ink,   $home-color--cream),
+  soil:      (#160702,            $home-color--cream),
+  // light, ink text
+  leaf:      ($home-color--leaf,  $home-color--ink),
+  sky:       ($home-color--sky,   $home-color--ink),
+  sage:      ($home-color--sage,  $home-color--ink),
+  buttercup: (#F6D96B,            $home-color--ink),
+  peach:     (#F3C489,            $home-color--ink),
+  clay:      (mix($home-color--rust, $home-color--cream, 45%), $home-color--ink),
+  slate:     (mix(#335486, $home-color--cream, 45%),           $home-color--ink),
+);
+
+// hero: rotated botanical with the title card over it
+
+.blogHero__inner {
+  position: relative;
+  width: 874px;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+  aspect-ratio: 874 / 525.609;
+}
+.blogHero__art {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+.blogHero__artRotate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 100cqw;
+  transform: translate(-50%, -50%) rotate(90deg) scaleY(-1);
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+}
+// 426 × 314 card, 79px below the art's top edge, as fractions of the 874px art
+.blogHero__card {
+  position: absolute;
+  left: 50%;
+  top: 15.08%;
+  transform: translateX(-50%);
+  width: 48.74%;
+  height: 59.74%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $home-color--sky;
+  @include home-dashed;
+  .home-h1 {
+    @include max-width($max-width--sm) {
+      font-size: 36px;
+    }
+  }
+}
+
+// post cards
+
+.blogList {
+  width: 874px;
+  max-width: calc(100% - 32px);
+  margin: 100px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  @include max-width($max-width--sm) {
+    margin-top: 48px;
+    gap: 40px;
+  }
+}
+.blogCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 111px;
+  @include home-dashed;
+  @include max-width($max-width--md) {
+    padding: 60px;
+  }
+  @include max-width($max-width--sm) {
+    padding: 32px 20px;
+  }
+}
+.blogCard__title a {
+  color: $home-color--ink;
+  &:hover {
+    opacity: $opacity--hover;
+  }
+}
+.blogCard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.blogTag {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 2px;
+  font-size: 13px;
+  line-height: 16.9px;
+  letter-spacing: 1.04px;
+  text-transform: uppercase;
+  transition: opacity 150ms;
+  &:hover {
+    opacity: $opacity--hover;
+  }
+}
+@each $name, $pair in $blog-swatches {
+  .blogTag--#{$name} {
+    background: nth($pair, 1);
+    color: nth($pair, 2);
+  }
+}
+// legacy (v1) posts: outlined rather than filled
+.blogTag--outline {
+  padding: 9px 15px;
+  @include home-dashed;
+  color: $home-color--ink;
+}
+
+// excerpt body: Desktop/B small (14/21), real post markup inside
+.blogCard__excerpt {
+  width: 100%;
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: -0.5px;
+  color: $home-color--ink;
+  > * + * {
+    margin-top: 21px;
+  }
+  // headings in excerpts stay at body size (as in the Figma placeholders),
+  // just heavier so longer excerpts keep their structure
+  h1, h2, h3, h4, h5, h6 {
+    font: inherit;
+    font-weight: $font-weight--medium;
+    letter-spacing: inherit;
+  }
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+    &:hover {
+      opacity: $opacity--hover;
+    }
+  }
+  ul, ol {
+    padding-left: 24px;
+  }
+  ul { list-style: disc; }
+  ol { list-style: decimal; }
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+.blogCard__more {
+  font-weight: $font-weight--medium;
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0.16px;
+  color: $home-color--rust;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.blogMore {
+  margin: 80px 0 120px;
+  text-align: center;
+  @include max-width($max-width--sm) {
+    margin: 48px 0 80px;
+  }
+}
