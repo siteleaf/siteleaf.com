@@ -12,7 +12,7 @@
     <link rel="alternate" type="application/rss+xml" title="Siteleaf: Blog (RSS)" href="{{ site.url }}/feed.xml" />
     <link rel="alternate" type="application/json" title="Siteleaf: Blog (JSON)" href="{{ site.url }}/feed.json" />
   </head>
-  {% if page.layout == 'index' or page.layout == 'plans' %}{% assign refresh = true %}{% endif %}
+  {% if page.layout == 'index' or page.layout == 'plans' or page.layout == 'gallery' %}{% assign refresh = true %}{% endif %}
   <body class="{{ page.layout }}{% if refresh %} refresh{% endif %}">
     {% if refresh %}
     <div class="wrap home">

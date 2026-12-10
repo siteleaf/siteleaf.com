@@ -2,14 +2,25 @@
 layout: default
 ---
 
-<main class="gallery__main">
-  <div class="gallery__items">
-    {% assign sorted_gallery = site.gallery | where_exp: 'item','item.published != false' | sort: 'position' %}
-    {% for item in sorted_gallery %}
-      <figure class="gallery__item">
-        <a href="{{ item.link }}" target="_blank" rel="noopener"><img src="{{ item.image }}" alt="{{ item.title }}" class="gallery__image" /></a>
-        <figcaption class="gallery__caption"><a href="{{ item.link }}" target="_blank" rel="noopener" class="gallery__caption__link">{{ item.title }}</a></figcaption>
-      </figure>
-    {% endfor %}
+<section class="galleryGrid">
+  {% assign sorted_gallery = site.gallery | where_exp: 'item','item.published != false' | sort: 'position' %}
+  {% for item in sorted_gallery %}
+  <figure class="galleryGrid__item">
+    <a href="{{ item.link }}" target="_blank" rel="noopener" class="galleryGrid__shot">
+      <img src="{{ item.image }}" alt="{{ item.title }}" width="650" height="406" loading="{% if forloop.index > 4 %}lazy{% else %}eager{% endif %}" />
+    </a>
+    <figcaption><a href="{{ item.link }}" target="_blank" rel="noopener" class="galleryGrid__caption">{{ item.title }}</a></figcaption>
+  </figure>
+  {% endfor %}
+</section>
+
+<section class="galleryCta">
+  <div class="galleryCta__art" aria-hidden="true"><img src="{{ page.cta.image }}" alt="" /></div>
+  <div class="galleryCta__card">
+    <div>
+      <h2 class="home-h2">{{ page.cta.title }}</h2>
+      <p class="home-sh">{{ page.cta.body }}</p>
+    </div>
+    <a href="{{ page.cta.button.url }}" class="home-btn home-btn--dark">{{ page.cta.button.title }}</a>
   </div>
-</main>
+</section>

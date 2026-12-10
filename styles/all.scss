@@ -14,6 +14,7 @@
 @import 'highlight';
 @import 'home';
 @import 'plans';
+@import 'gallery';
 
 // base
 // ----
@@ -1030,43 +1031,6 @@ h6 {
   color: $color--dark-gray;
   margin-bottom: $v*1.5;
   padding: 1em;
-}
-
-// gallery
-// -------
-
-.gallery {
-  &,
-  .headerWrap,
-  .footerWrap {
-    background: $color--darkest-gray;
-    color: $color--white;
-  }
-}
-.gallery__main {
-  @extend %container--wide;
-  margin-top: $v*1.5;
-  margin-bottom: $v*2;
-}
-.gallery__items {
-  @extend %row;
-}
-.gallery__item {
-  @extend %column;
-  @extend %browser;
-  width: 50%;
-  margin-bottom: $v*2;
-  @include max-width($max-width--xs) {
-    width: 100%;
-  }
-}
-.gallery__caption {
-  margin-top: $v*0.5;
-}
-.gallery__caption__link {
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 // archive
