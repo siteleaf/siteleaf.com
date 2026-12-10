@@ -150,7 +150,7 @@ body.refresh {
   letter-spacing: 0.16px;
   text-align: center;
   padding: 16px 75px;
-  border-radius: 10px;
+  border-radius: 2px;
   transition: background 150ms;
   &:hover {
     background: darken($home-color--leaf, $darken--button);
@@ -296,73 +296,53 @@ body.refresh {
 
 // intro
 
+// three rust-framed cards, each holding a dashed cream card with ASCII art
 .homeIntro {
-  @include home-max-width(1333px);
-  margin-bottom: 114px;
-  padding: 60px 20px 0;
-  background: $home-color--rust;
-  border-radius: 2px;
-  color: $home-color--cream;
+  @include home-max-width(1332px);
+  margin-bottom: 45px;
   @include max-width($max-width--md) {
-    padding: 48px 20px;
     margin-bottom: 60px;
   }
 }
 .homeIntro__items {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 318px));
-  justify-content: space-between;
-  column-gap: 20px;
-  max-width: 1105px;
-  margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 430px));
+  justify-content: center;
+  gap: 21px;
   @include max-width($max-width--md) {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 430px;
-    gap: 48px;
+    grid-template-columns: minmax(0, 430px);
   }
 }
+.homeIntro__item {
+  display: flex;
+  padding: 20px;
+  background: $home-color--rust;
+  border-radius: 2px;
+}
+.homeIntro__card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 20px;
+  background: $home-color--cream;
+  @include home-dashed;
+}
 .homeIntro__text {
-  min-height: 140px;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  @include max-width($max-width--md) {
-    min-height: 0;
-    margin-bottom: 48px;
-  }
-}
-.homeIntro__arch {
-  position: relative;
-  aspect-ratio: 318 / 331;
-  margin-bottom: -33px; // boxes hang below the rust card
-  @include max-width($max-width--md) {
-    margin-bottom: 0;
-  }
-  background: $home-color--cream;
-  border: 1px dashed $home-color--cream;
-  border-radius: 2px;
 }
 .homeIntro__image {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: none;
-  width: auto;
-  .homeIntro__item:nth-child(1) & {
-    top: -8.55%;
-    height: 115.64%;
-    aspect-ratio: 1440 / 1876;
-  }
-  .homeIntro__item:nth-child(2) & {
-    top: -8.76%;
-    height: 117.52%;
-    aspect-ratio: 1205 / 1932;
-  }
-  .homeIntro__item:nth-child(3) & {
-    top: -6.53%;
-    height: 113.06%;
-    aspect-ratio: 1785 / 2130;
-  }
+  display: block;
+  width: 350px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 2928 / 1958;
+  object-fit: cover;
 }
 
 // manage
@@ -616,7 +596,7 @@ body.refresh {
   margin: 0 auto;
   container-type: inline-size;
   --u: calc(100cqw / 1440);
-  height: calc(1540 * var(--u));
+  height: calc(1460 * var(--u)); // leaves ~60px above the love band, as in Figma
   @include max-width($max-width--md) {
     height: auto;
     @include home-max-width(640px);
@@ -701,68 +681,33 @@ body.refresh {
 
 // love
 
+// same treatment as the intro cards: 20px rust frame around a dashed cream card
 .homeLove {
-  @include home-max-width;
-  position: relative;
+  @include home-max-width; // same edges as the other contained sections
   margin-top: 44px;
-  background: $home-color--stone;
+  padding: 20px;
+  background: $home-color--rust;
   border-radius: 2px;
-  container-type: inline-size;
-  --u: calc(100cqw / 1330);
-}
-.homeLove__art {
-  position: absolute;
-  left: calc(-34.37 * var(--u));
-  top: calc(-210.14 * var(--u));
-  width: calc(650.427 * var(--u));
-  aspect-ratio: 650.427 / 793.521;
-  container-type: size;
-  pointer-events: none;
-  @include max-width($max-width--md) {
-    width: 280px;
-    left: -16px;
-    top: -110px;
-  }
-}
-.homeLove__artRotate {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100cqh;
-  height: 100cqw;
-  transform: translate(-50%, -50%) rotate(90deg) scaleY(-1);
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-  }
 }
 .homeLove__content {
-  position: relative;
-  width: 993px;
-  max-width: calc(100% - 40px);
-  margin-left: calc(225 * var(--u));
-  padding: 108px 0 77px;
-  @include max-width($max-width--md) {
-    margin: 0 auto;
-    padding: 210px 0 60px;
+  padding: 40px 60px;
+  background: $home-color--cream;
+  @include home-dashed;
+  @include max-width($max-width--sm) {
+    padding: 32px 20px;
   }
 }
 .homeLove__title {
-  padding-left: 338px;
+  text-align: center;
   margin-bottom: 96px;
-  @include max-width($max-width--lg) {
-    padding-left: 0;
-    text-align: right;
-  }
+  text-wrap: balance;
   @include max-width($max-width--md) {
-    text-align: left;
     margin-bottom: 40px;
   }
 }
 .homeLove__tweets {
+  max-width: 1105px; // same inner column as the Manage section
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 37px 20px;
@@ -810,11 +755,11 @@ body.refresh {
 .homeOutro {
   position: relative;
   max-width: $home-width--frame;
-  min-height: 879px;
-  margin: 60px auto 0;
-  padding-top: 226px; // content centre sits 552px below the section top
+  min-height: 847px;
+  margin: 0 auto;
+  padding-top: 100px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   container-type: inline-size;
   --u: calc(100cqw / 1440);
   @include max-width($max-width--md) {
@@ -841,28 +786,36 @@ body.refresh {
     margin-left: 16px;
   }
 }
-// same vine as the hero, unrotated; it hangs over the footer rule
+// portrait pomegranate, turned 90° clockwise like the hero art
 .homeOutro__art {
   position: absolute;
-  left: calc(280.8 * var(--u));
-  top: 0;
-  width: calc(990.837 * var(--u));
-  aspect-ratio: 990.837 / 963.258;
-  overflow: hidden;
+  left: calc(510 * var(--u));
+  top: 158px;
+  width: calc(767 * var(--u));
+  aspect-ratio: 767 / 588.742;
+  container-type: size;
   pointer-events: none;
-  img {
-    position: absolute;
-    top: 0;
-    left: -3.16%;
-    width: 103.16%;
-    height: 100%;
-    max-width: none;
-  }
   @include max-width($max-width--md) {
     position: relative;
     left: auto;
+    top: auto;
     width: 100%;
-    margin-top: 20px;
+    margin: 40px 0 60px;
+  }
+}
+.homeOutro__artRotate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 100cqw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
   }
 }
 

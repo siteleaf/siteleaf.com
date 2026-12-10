@@ -10,13 +10,13 @@ button:
 intro:
 - title: Develop with existing tools
   body: Code offline with your favorite SSG tools, and sync with GitHub.
-  image: "/assets/home/intro-develop.png"
+  image: "/assets/home/intro-ascii-develop.png"
 - title: Edit in the cloud
   body: Easy for non-technical clients, writers, and producers to use and publish.
-  image: "/assets/home/intro-edit.png"
+  image: "/assets/home/intro-ascii-edit.png"
 - title: Deploy wherever you want
   body: Generate static sites to S3, GitHub, FTP + headless [API](https://learn.siteleaf.com/api/).
-  image: "/assets/home/intro-free.png"
+  image: "/assets/home/intro-ascii-deploy.png"
 manage_title: Content management for your whole team
 manage:
 - title: Collaborate
@@ -81,14 +81,13 @@ develop:
       As you develop your theme, Siteleaf can also automatically update to reflect your GitHub commits. Fits right into your existing workflow.
 love:
   title: Used, trusted, recommended
-  image: "/assets/home/love-bg.png"
 outro:
   title: |-
     Static,
     in full bloom
   body: Launch a site that’s fast, secure, and easy to edit. Free for developers and
     open source.
-  image: "/assets/home/hero-bg.png"
+  image: "/assets/home/outro-bloom.png"
 image: "/assets/og-image.png"
 layout: index
 ---

@@ -19,12 +19,12 @@ layout: default
   <div class="homeIntro__items">
     {% for item in page.intro %}
     <div class="homeIntro__item">
-      <div class="homeIntro__text">
-        <h2 class="home-h3">{{ item.title }}</h2>
-        <div class="home-b">{{ item.body | markdownify }}</div>
-      </div>
-      <div class="homeIntro__arch">
-        <img src="{{ item.image }}" alt="" class="homeIntro__image" />
+      <div class="homeIntro__card">
+        <div class="homeIntro__text">
+          <h2 class="home-h3">{{ item.title }}</h2>
+          <div class="home-b">{{ item.body | markdownify }}</div>
+        </div>
+        <img src="{{ item.image }}" alt="" width="350" height="234" class="homeIntro__image" />
       </div>
     </div>
     {% endfor %}
@@ -93,9 +93,6 @@ layout: default
 </section>
 
 <section class="homeLove">
-  <div class="homeLove__art" aria-hidden="true">
-    <div class="homeLove__artRotate"><img src="{{ page.love.image }}" alt="" /></div>
-  </div>
   <div class="homeLove__content">
     <h2 class="home-h2 homeLove__title">{{ page.love.title }}</h2>
     <ul class="homeLove__tweets">
