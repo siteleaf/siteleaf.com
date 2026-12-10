@@ -7,7 +7,7 @@ subtitle: Start with a **free 14-day trial**, upgrade or downgrade anytime. All 
 header_button:
   title: Try for free
   url: https://manage.siteleaf.com/signup
-outro_image: "/assets/home/hero-bg.png"
+outro_image: "/assets/home/hero-bg.webp"
 plans:
 - name: Developer
   price: 0

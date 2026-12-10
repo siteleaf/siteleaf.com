@@ -27,6 +27,12 @@ body.refresh.gallery {
   .homeFooter__madeBy {
     color: rgba($home-color--cream, 0.75);
   }
+  :focus-visible {
+    outline-color: $home-color--cream;
+  }
+  .galleryCta__card :focus-visible {
+    outline-color: $home-color--ink;
+  }
 }
 
 // dark-on-light button for cards on the dark page

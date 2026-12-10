@@ -24,7 +24,7 @@ layout: default
           <h2 class="home-h3">{{ item.title }}</h2>
           <div class="home-b">{{ item.body | markdownify }}</div>
         </div>
-        <img src="{{ item.image }}" alt="" width="350" height="234" class="homeIntro__image" />
+        <img src="{{ item.image }}" alt="" width="350" height="234" class="homeIntro__image" loading="lazy" decoding="async" />
       </div>
     </div>
     {% endfor %}
@@ -68,7 +68,7 @@ layout: default
 </section>
 
 <section class="homeLaunch">
-  <img src="{{ page.launch.image }}" alt="" class="homeLaunch__image" />
+  <img src="{{ page.launch.image }}" alt="" class="homeLaunch__image" loading="lazy" decoding="async" />
   <div class="homeCard homeLaunch__card">
     <h2 class="home-h2">{{ page.launch.title }}</h2>
     <div class="home-b">
@@ -80,10 +80,10 @@ layout: default
 
 <section class="homeDevelop">
   <h2 class="home-srOnly">{{ page.develop.title }}</h2>
-  <img src="{{ page.develop.image }}" alt="" class="homeDevelop__bg" />
+  <img src="{{ page.develop.image }}" alt="" class="homeDevelop__bg" loading="lazy" decoding="async" />
   {% for item in page.develop.subsections %}
   <div class="homeDevelop__item homeDevelop__item--{{ forloop.index }}">
-    <figure class="homeDevelop__frame"><img src="{{ item.image }}" alt="{{ item.title }}" /></figure>
+    <figure class="homeDevelop__frame"><img src="{{ item.image }}" alt="{{ item.title }}" loading="lazy" decoding="async" /></figure>
     <div class="homeCard homeCard--blue homeDevelop__card">
       <h3 class="home-h3">{{ item.title }}</h3>
       <div class="home-b">{{ item.body | markdownify }}</div>
@@ -100,7 +100,7 @@ layout: default
       {% for tweet in sorted_tweets limit: 6 %}
       <li class="homeLove__tweet">
         <a href="{{ tweet.link }}" class="homeLove__author">
-          <img src="{{ tweet.image }}" alt="" width="46" height="46" class="homeLove__avatar" />
+          <img src="{{ tweet.image }}" alt="" width="46" height="46" class="homeLove__avatar" loading="lazy" decoding="async" />
           <span>
             <span class="home-h4 homeLove__name">{{ tweet.title }}</span>
             <span class="home-bsm homeLove__handle">{{ tweet.handle }}</span>

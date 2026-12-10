@@ -14,9 +14,9 @@
   </div>
   <div class="homeOutro__art" aria-hidden="true">
     {% if include.variant == "vine" %}
-    <img src="{{ outro_image }}" alt="" />
+    <img src="{{ outro_image }}" alt="" loading="lazy" decoding="async" />
     {% else %}
-    <div class="homeOutro__artRotate"><img src="{{ outro_image }}" alt="" /></div>
+    <div class="homeOutro__artRotate"><img src="{{ outro_image }}" alt="" loading="lazy" decoding="async" /></div>
     {% endif %}
   </div>
 </section>

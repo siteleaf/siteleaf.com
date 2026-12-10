@@ -60,6 +60,24 @@ body.refresh {
       opacity: $opacity--hover;
     }
   }
+
+  // keyboard focus: ink ring on light surfaces, cream on rust and the dark gallery
+  :focus-visible {
+    outline: 2px solid $home-color--ink;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .homeFree :focus-visible {
+    outline-color: $home-color--cream;
+  }
+}
+
+// current page in the header and mobile nav
+.homeHeader__link[aria-current="page"],
+.homeMobileNav .mobileNav__link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
 }
 
 // type styles (Desktop/* text styles in Figma)

@@ -50,7 +50,7 @@ layout: default
     <div class="plansFaq__item plansFaq__item--left plansFaq__item--row{{ forloop.index }}">{{ question | markdownify }}</div>
     {% endfor %}
     <div class="plansFaq__art" aria-hidden="true">
-      <img src="/assets/plans/faq-botanical.png" alt="" />
+      <img src="/assets/plans/faq-botanical.webp" alt="" loading="lazy" decoding="async" />
     </div>
     {% for question in page.questions offset: 3 limit: 3 %}
     <div class="plansFaq__item plansFaq__item--right plansFaq__item--row{{ forloop.index }}">{{ question | markdownify }}</div>

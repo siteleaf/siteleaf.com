@@ -3,20 +3,20 @@ title: Siteleaf - A friendly CMS for your static site
 position: 0
 header_title: Static sites are faster, Siteleaf keeps it simple.
 subtitle: Git-backed CMS for modern static websites, trusted for over 13 years.
-hero_image: "/assets/home/hero-bg.png"
+hero_image: "/assets/home/hero-bg.webp"
 button:
   title: Get started
   url: https://manage.siteleaf.com/signup
 intro:
 - title: Develop with existing tools
   body: Code offline with your favorite SSG tools, and sync with GitHub.
-  image: "/assets/home/intro-ascii-develop.png"
+  image: "/assets/home/intro-ascii-develop.webp"
 - title: Edit in the cloud
   body: Easy for non-technical clients, writers, and producers to use and publish.
-  image: "/assets/home/intro-ascii-edit.png"
+  image: "/assets/home/intro-ascii-edit.webp"
 - title: Deploy wherever you want
   body: Generate static sites to S3, GitHub, FTP + headless [API](https://learn.siteleaf.com/api/).
-  image: "/assets/home/intro-ascii-deploy.png"
+  image: "/assets/home/intro-ascii-deploy.webp"
 manage_title: Content management for your whole team
 manage:
 - title: Collaborate
@@ -53,7 +53,7 @@ free:
       websites and apps. Automate tasks with [Zapier](https://zapier.com/zapbook/siteleaf/).
 launch:
   title: Launch better sites
-  image: "/assets/home/launch.png"
+  image: "/assets/home/launch.webp"
   lead: We believe that content management shouldn’t be hard.
   body: |-
     That you should be able to access your data and host your website however you want. That websites should be able to outlive their CMS and never be locked into a vendor.
@@ -65,16 +65,16 @@ launch:
     In recent years, static website generators have surged in popularity. But along with that has come a lot of bloat (and new acronyms). Let’s keep static sites how they were intended: fast and simple.
 develop:
   title: Develop with tools you already love
-  image: "/assets/home/develop-bg.png"
+  image: "/assets/home/develop-bg.webp"
   subsections:
   - title: Built on open source
-    image: "/assets/home/develop-opensource.png"
+    image: "/assets/home/develop-opensource.webp"
     body: |-
       Siteleaf works with static site generators like [Jekyll](https://jekyllrb.com/) and [Eleventy](https://www.11ty.dev/), responsible for over a million websites running on GitHub Pages.
 
       Benefit from a large open source community. Use any existing theme, or write your own using [Liquid](https://shopify.github.io/liquid/) and all the tools you love. Develop locally or offline.
   - title: GitHub Integration
-    image: "/assets/home/develop-github.png"
+    image: "/assets/home/develop-github.webp"
     body: |-
       No more accidental overwrites or deletes. Any change made in Siteleaf can be synced to [GitHub](https://github.com/), where you can see a log of edits and roll back to any state, giving you a time machine for your content.
 
@@ -87,7 +87,7 @@ outro:
     in full bloom
   body: Launch a site that’s fast, secure, and easy to edit. Free for developers and
     open source.
-  image: "/assets/home/outro-bloom.png"
+  image: "/assets/home/outro-bloom.webp"
 image: "/assets/og-image.png"
 layout: index
 ---
