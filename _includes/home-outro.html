@@ -1,4 +1,10 @@
-<section class="homeOutro">
+{% comment %}
+  Shared "Static, in full bloom" outro.
+  Default: rotated pomegranate (homepage). Pass variant="vine" and image=… for the
+  hanging hero vine used on the plans page.
+{% endcomment %}
+{% assign outro_image = include.image | default: include.outro.image %}
+<section class="homeOutro{% if include.variant %} homeOutro--{{ include.variant }}{% endif %}">
   <div class="homeOutro__content">
     <div class="homeHeading">
       <h2 class="home-h1">{{ include.outro.title | newline_to_br }}</h2>
@@ -7,6 +13,10 @@
     <a href="{{ include.button.url }}" class="home-btn">{{ include.button.title }}</a>
   </div>
   <div class="homeOutro__art" aria-hidden="true">
-    <div class="homeOutro__artRotate"><img src="{{ include.outro.image }}" alt="" /></div>
+    {% if include.variant == "vine" %}
+    <img src="{{ outro_image }}" alt="" />
+    {% else %}
+    <div class="homeOutro__artRotate"><img src="{{ outro_image }}" alt="" /></div>
+    {% endif %}
   </div>
 </section>

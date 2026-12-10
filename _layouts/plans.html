@@ -46,22 +46,18 @@ layout: default
 <section class="plansFaq">
   <h2 id="questions" class="home-h1 plansFaq__title">FAQs</h2>
   <div class="plansFaq__grid">
-    <div class="plansFaq__col">
-      {% for question in page.questions limit: 3 %}
-      <div class="plansFaq__item">{{ question | markdownify }}</div>
-      {% endfor %}
-    </div>
+    {% for question in page.questions limit: 3 %}
+    <div class="plansFaq__item plansFaq__item--left plansFaq__item--row{{ forloop.index }}">{{ question | markdownify }}</div>
+    {% endfor %}
     <div class="plansFaq__art" aria-hidden="true">
       <img src="/assets/plans/faq-botanical.png" alt="" />
     </div>
-    <div class="plansFaq__col">
-      {% for question in page.questions offset: 3 limit: 3 %}
-      <div class="plansFaq__item">{{ question | markdownify }}</div>
-      {% endfor %}
-    </div>
+    {% for question in page.questions offset: 3 limit: 3 %}
+    <div class="plansFaq__item plansFaq__item--right plansFaq__item--row{{ forloop.index }}">{{ question | markdownify }}</div>
+    {% endfor %}
   </div>
   <div class="plansFaq__more">{{ page.questions | last | markdownify }}</div>
 </section>
 
 {% assign home = site.pages | where: "layout", "index" | first %}
-{% include home-outro.html outro=home.outro button=home.button %}
+{% include home-outro.html outro=home.outro button=home.button variant="vine" image=page.outro_image %}

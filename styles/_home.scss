@@ -803,6 +803,39 @@ body.refresh {
     margin: 40px 0 60px;
   }
 }
+// plans page: the hero vine, unrotated, hanging over the footer rule
+.homeOutro--vine {
+  min-height: 879px;
+  margin-top: 60px;
+  padding-top: 226px; // content centre sits 552px below the section top
+  align-items: center;
+  @include max-width($max-width--md) {
+    align-items: stretch;
+    min-height: 0;
+    padding-top: 60px;
+  }
+  .homeOutro__art {
+    left: calc(280.8 * var(--u));
+    top: 0;
+    width: calc(990.837 * var(--u));
+    aspect-ratio: 990.837 / 963.258;
+    container-type: normal;
+    overflow: hidden;
+    img {
+      position: absolute;
+      top: 0;
+      left: -3.16%;
+      width: 103.16%;
+      height: 100%;
+      max-width: none;
+    }
+    @include max-width($max-width--md) {
+      left: auto;
+      width: 100%;
+      margin: 20px 0 0;
+    }
+  }
+}
 .homeOutro__artRotate {
   position: absolute;
   top: 50%;

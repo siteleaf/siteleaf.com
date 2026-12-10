@@ -58,12 +58,11 @@ $plans-width:           1320px;
   gap: 40px;
   min-height: 312px;
   padding: 40px;
-  border-radius: 10px;
+  @include home-dashed;
   background: var(--plan);
   color: var(--plan-text);
   .plansPlan--developer & {
     background: none;
-    border: 1px solid $home-color--ink;
     color: $home-color--body;
     .home-title {
       color: $home-color--ink;
@@ -126,25 +125,34 @@ $plans-width:           1320px;
     margin-bottom: 48px;
   }
 }
+// questions sit in rows shared across the two columns, as in Figma; the botanical
+// spans all of them, and the last (flexible) row absorbs whatever height it adds
 .plansFaq__grid {
   display: grid;
   grid-template-columns: minmax(0, 427fr) minmax(0, 426fr) minmax(0, 427fr);
-  gap: 20px;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 81px 20px;
   @include max-width($max-width--md) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 40px;
+    grid-template-rows: none;
+    gap: 48px 40px;
   }
   @include max-width($max-width--sm) {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 48px; // same rhythm as between questions within a column
   }
 }
-.plansFaq__col {
-  display: flex;
-  flex-direction: column;
-  gap: 96px;
-  @include max-width($max-width--md) {
-    gap: 48px;
+.plansFaq__item--left  { grid-column: 1; }
+.plansFaq__item--right { grid-column: 3; }
+.plansFaq__item--row1  { grid-row: 1; }
+.plansFaq__item--row2  { grid-row: 2; }
+.plansFaq__item--row3  { grid-row: 3; }
+@include max-width($max-width--md) {
+  .plansFaq__item--right { grid-column: 2; }
+}
+@include max-width($max-width--sm) {
+  .plansFaq__item.plansFaq__item {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 .plansFaq__item,
@@ -172,6 +180,8 @@ $plans-width:           1320px;
   }
 }
 .plansFaq__art {
+  grid-column: 2;
+  grid-row: 1 / -1;
   display: flex;
   justify-content: center;
   img {
