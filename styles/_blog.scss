@@ -22,53 +22,69 @@ $blog-swatches: (
   slate:     (mix(#335486, $home-color--cream, 45%),           $home-color--ink),
 );
 
-// hero: rotated botanical with the title card over it
+// vine: fixed behind the page, so it shows in the gaps and margins as the
+// opaque cards scroll over it. It drifts up slowly with the scroll, so the whole
+// vine is revealed by the end of the page; browsers without scroll-driven
+// animations, and visitors who prefer reduced motion, get it still.
 
-.blogHero__inner {
-  position: relative;
-  width: 874px;
-  max-width: calc(100% - 32px);
-  margin: 0 auto;
-  aspect-ratio: 874 / 525.609;
-}
-.blogHero__art {
-  position: absolute;
-  inset: 0;
-  container-type: size;
+.blogVine {
+  --vine-top: 144px; // as in Figma: the top leaf just peeks over the title card
+  @include max-width($max-width--sm) {
+    --vine-top: 100px;
+  }
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh; // keeps the art still when mobile browser bars collapse
+  overflow: hidden;
   pointer-events: none;
-}
-.blogHero__artRotate {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100cqh;
-  height: 100cqw;
-  transform: translate(-50%, -50%) rotate(90deg) scaleY(-1);
   img {
-    display: block;
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    top: var(--vine-top);
+    left: 50%;
+    // 1320px in the 1440px frame; the vh floor keeps it filling tall phones
+    width: unquote("max(min(100vw - 120px, 1320px), 60vh)");
     max-width: none;
-    object-fit: cover;
+    height: auto;
+    transform: translateX(-50%) scaleX(-1);
+    @supports (animation-timeline: scroll()) {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: blogVineDrift linear both;
+        animation-timeline: scroll(root);
+      }
+    }
   }
 }
-// 426 × 314 card, 79px below the art's top edge, as fractions of the 874px art
-.blogHero__card {
-  position: absolute;
-  left: 50%;
-  top: 15.08%;
-  transform: translateX(-50%);
-  width: 48.74%;
-  height: 59.74%;
+// ends with the vine's tip resting on the footer (about 370px tall)
+@keyframes blogVineDrift {
+  from { translate: 0 0; }
+  to { translate: 0 calc(100lvh - 100% - var(--vine-top) - 370px); }
+}
+// the footer has no card, so mask the vine behind it edge to edge
+body.blog .homeFooter {
+  background: $home-color--cream;
+  box-shadow: 0 0 0 100vmax $home-color--cream;
+  clip-path: inset(0 -100vmax);
+}
+
+// hero: title card, same width as the post cards
+
+.blogHero {
+  width: 874px;
+  max-width: calc(100% - 32px);
+  height: 314px;
+  margin: 79px auto 0;
   display: flex;
   align-items: center;
   justify-content: center;
   background: $home-color--sky;
   @include home-dashed;
-  .home-h1 {
-    @include max-width($max-width--sm) {
-      font-size: 36px;
-    }
+  @include max-width($max-width--sm) {
+    height: 200px;
+    margin-top: 48px;
   }
 }
 
@@ -77,13 +93,13 @@ $blog-swatches: (
 .blogList {
   width: 874px;
   max-width: calc(100% - 32px);
-  margin: 100px auto 0;
+  margin: 80px auto 0;
   display: flex;
   flex-direction: column;
-  gap: 100px;
+  gap: 80px;
   @include max-width($max-width--sm) {
-    margin-top: 48px;
-    gap: 40px;
+    margin-top: 64px;
+    gap: 64px;
   }
 }
 .blogCard {
@@ -92,6 +108,7 @@ $blog-swatches: (
   align-items: flex-start;
   gap: 20px;
   padding: 111px;
+  background: $home-color--cream;
   @include home-dashed;
   @include max-width($max-width--md) {
     padding: 60px;
