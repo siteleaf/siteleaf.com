@@ -1,0 +1,7 @@
+{% comment %} One site in the gallery. include.size is half or third. {% endcomment %}
+<figure class="galleryGrid__item galleryGrid__item--{{ include.size }}">
+  <a href="{{ include.item.link }}" target="_blank" rel="noopener" class="galleryGrid__shot">
+    <img src="{{ include.item.image }}" alt="{{ include.item.title }}" width="650" height="406" loading="{{ include.loading }}" />
+  </a>
+  <figcaption><a href="{{ include.item.link }}" target="_blank" rel="noopener" class="galleryGrid__caption">{{ include.item.title }}</a></figcaption>
+</figure>

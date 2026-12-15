@@ -2,17 +2,68 @@
 layout: default
 ---
 
-<section class="galleryGrid">
-  {% assign sorted_gallery = site.gallery | where_exp: 'item','item.published != false' | sort: 'position' %}
-  {% for item in sorted_gallery %}
-  <figure class="galleryGrid__item">
-    <a href="{{ item.link }}" target="_blank" rel="noopener" class="galleryGrid__shot">
-      <img src="{{ item.image }}" alt="{{ item.title }}" width="650" height="406" loading="{% if forloop.index > 4 %}lazy{% else %}eager{% endif %}" />
-    </a>
-    <figcaption><a href="{{ item.link }}" target="_blank" rel="noopener" class="galleryGrid__caption">{{ item.title }}</a></figcaption>
-  </figure>
+{% comment %} Sites come in blocks of five: a row of two, then a row of three. {% endcomment %}
+{% assign sites = site.gallery | where_exp: 'item', 'item.published != false' | sort: 'position' %}
+{% assign last_block = sites.size | minus: 1 | divided_by: 5 %}
+
+<div class="galleryBlocks" id="galleryBlocks">
+  {% for i in (0..last_block) %}
+  {% assign offset = i | times: 5 %}
+  <div class="galleryGrid">
+    {% for item in sites limit: 5 offset: offset %}
+      {% if forloop.index <= 2 %}{% assign size = 'half' %}{% else %}{% assign size = 'third' %}{% endif %}
+      {% if i == 0 %}{% assign loading = 'eager' %}{% else %}{% assign loading = 'lazy' %}{% endif %}
+      {% include gallery-item.html item=item size=size loading=loading %}
+    {% endfor %}
+  </div>
+  {% if i == 1 %}
+  {% assign quote = site.tweets | where: 'handle', page.break.quote | first %}
+  {% if quote %}
+  <aside class="galleryBreak">
+    <img src="{{ page.break.image }}" alt="" width="1178" height="1534" class="galleryBreak__art" loading="lazy" decoding="async" />
+    <figure class="galleryBreak__quote">
+      <blockquote class="home-h2">“{{ quote.content | markdownify | strip_html | strip }}”</blockquote>
+      <figcaption><a href="{{ quote.link }}" class="galleryGrid__caption">{{ quote.title }}</a></figcaption>
+    </figure>
+  </aside>
+  {% endif %}
+  {% endif %}
   {% endfor %}
-</section>
+</div>
+
+<div class="galleryMore" id="galleryMore" hidden>
+  <p class="galleryMore__count" role="status"></p>
+  <button type="button" class="home-btn">Show more</button>
+</div>
+<script>
+  // Show four blocks (20 sites) at a time. Inline so the rest never flash on
+  // load; without JavaScript every site is shown.
+  (function() {
+    var step = 4;
+    var root = document.getElementById('galleryBlocks');
+    var blocks = Array.prototype.slice.call(root.querySelectorAll('.galleryGrid'));
+    var more = document.getElementById('galleryMore');
+    var total = root.querySelectorAll('.galleryGrid__item').length;
+
+    function show(count) {
+      // don't leave a single block for a last click
+      if (blocks.length - count <= 1) count = blocks.length;
+      blocks.forEach(function(block, i) { block.hidden = i >= count; });
+      var shown = root.querySelectorAll('.galleryGrid:not([hidden]) .galleryGrid__item').length;
+      more.querySelector('p').textContent = 'Showing ' + shown + ' of ' + total + ' sites';
+      more.hidden = count >= blocks.length;
+      return count;
+    }
+
+    var current = show(step);
+    more.querySelector('button').addEventListener('click', function() {
+      var next = blocks[current];
+      current = show(current + step);
+      // keep keyboard users at the first new site, without moving the page
+      next.querySelector('a').focus({ preventScroll: true });
+    });
+  })();
+</script>
 
 <section class="galleryCta">
   <div class="galleryCta__art" aria-hidden="true"><img src="{{ page.cta.image }}" alt="" loading="lazy" decoding="async" /></div>

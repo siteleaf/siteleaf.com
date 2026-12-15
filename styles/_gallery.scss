@@ -44,17 +44,27 @@ body.refresh.gallery {
   }
 }
 
-// grid of site screenshots
+// grid of site screenshots, in blocks of two half and three third width
 
-.galleryGrid {
+.galleryBlocks {
   @include home-max-width(1320px);
   margin-top: 60px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
   @include max-width($max-width--sm) {
-    grid-template-columns: minmax(0, 1fr);
     margin-top: 40px;
+    gap: 32px;
+  }
+}
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 40px 20px;
+  &[hidden] {
+    display: none;
+  }
+  @include max-width($max-width--sm) {
     row-gap: 32px;
   }
 }
@@ -63,6 +73,14 @@ body.refresh.gallery {
   flex-direction: column;
   gap: 20px;
   margin: 0;
+}
+.galleryGrid__item--half { grid-column: span 3; }
+.galleryGrid__item--third { grid-column: span 2; }
+@include max-width($max-width--sm) {
+  .galleryGrid__item--half,
+  .galleryGrid__item--third {
+    grid-column: span 6;
+  }
 }
 .galleryGrid__shot {
   display: block;
@@ -91,6 +109,66 @@ body.refresh.gallery {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+}
+
+// pause between blocks: a botanical and a customer quote
+
+.galleryBreak {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 20px;
+  margin: 60px 0;
+  @include max-width($max-width--sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin: 32px 0;
+  }
+}
+.galleryBreak__art {
+  display: block;
+  justify-self: center;
+  width: 420px;
+  max-width: 80%;
+  height: auto;
+  @include max-width($max-width--sm) {
+    width: 240px;
+  }
+}
+.galleryBreak__quote {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 560px;
+  blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-style: normal; // the display face has no italic
+    text-wrap: balance;
+  }
+}
+
+.galleryMore {
+  margin-top: 80px;
+  text-align: center;
+  &[hidden] {
+    display: none;
+  }
+  .home-btn {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  @include max-width($max-width--sm) {
+    margin-top: 48px;
+  }
+}
+.galleryMore__count {
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba($home-color--cream, 0.75);
 }
 
 // "Add yours!" card with a tilted botanical behind it
